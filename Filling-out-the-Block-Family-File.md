@@ -4,7 +4,7 @@ We'll need to fill out the methods in the skeleton code from the last tutorial. 
 To make this block family work, you must register you block family and it's sections in the block family file. To do this, place these annotations above your class header like this:
 ```java
 @RegisterBlockFamily("arrow")
-@BlockSections({"no_connections", "left_end", "right_end", "line_connection", "2d_corner", "2d_t", "cross"})
+@BlockSections({"no_connections", "left_end", "right_end", "front_end", "back_end", "line_connection", "2d_corner", "2d_t", "cross"})
 public class ArrowBlockFamily extends MultiConnectFamily {
 ```
 
@@ -19,6 +19,8 @@ public ArrowBlockFamily(BlockFamilyDefinition definition, BlockBuilderHelper blo
     this.registerBlock(blockUri, definition, blockBuilder, "no_connections", (byte) 0, Rotation.horizontalRotations());
     this.registerBlock(blockUri, definition, blockBuilder, "left_end", SideBitFlag.getSide(Side.RIGHT), Rotation.horizontalRotations());
     this.registerBlock(blockUri, definition, blockBuilder, "right_end", SideBitFlag.getSide(Side.LEFT), Rotation.horizontalRotations());
+    this.registerBlock(blockUri, definition, blockBuilder, "front_end", SideBitFlag.getSide(Side.BACK), Rotation.horizontalRotations());
+    this.registerBlock(blockUri, definition, blockBuilder, "back_end", SideBitFlag.getSide(Side.FRONT), Rotation.horizontalRotations());
     this.registerBlock(blockUri, definition, blockBuilder, "line_connection", SideBitFlag.getSides(Side.LEFT, Side.RIGHT), Rotation.horizontalRotations());
     this.registerBlock(blockUri, definition, blockBuilder, "2d_corner", SideBitFlag.getSides(Side.LEFT, Side.FRONT), Rotation.horizontalRotations());
     this.registerBlock(blockUri, definition, blockBuilder, "2d_corner", SideBitFlag.getSides(Side.LEFT, Side.FRONT, Side.RIGHT), Rotation.horizontalRotations());
