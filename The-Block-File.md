@@ -53,4 +53,4 @@ Each block in Terasology needs a `.block` file. This file defines certain things
 }
 ```
 
-The sections we made are the ones with names like "back_end" and "front_end". All We do here is just override the top tile for each permutation to be the one we want.
+The sections we made are the ones with names like "back_end" and "front_end". All We do here is just override the top tile for each permutation to be the one we want. Notice the `"family"` tag, it's value, `"arrow"` is the same string the we used in the annotation `@RegisterBlockFamily("arrow")`. That is very important as it is what links the `.block` file to the java file we made.
