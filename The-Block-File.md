@@ -1,0 +1,2 @@
+Each block in Terasology needs a `.block` file. This file defines certain things that cannot be defined in the java file. For an in depth explanation of `.block` file attributes, see [this](https://github.com/Terasology/TutorialAssetSystem/wiki/Block-Attributes). Here, we are only concerned about the custom sections that we made with the annotation at the top of our block family class's header. Here's the block file that we'll be using:
+
